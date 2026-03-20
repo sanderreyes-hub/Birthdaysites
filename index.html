@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Yurie 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd1dc, #ffc0cb, #ffe4ec);
+  overflow: hidden;
+  background-color : #ffc0cb;
+}
+
+.screen {
+  position: absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+.active { display:flex; }
+
+h1 {
+  font-family:'Pacifico',cursive;
+  color:#d63384;
+}
+
+.box {
+  background:#ffb6c1;
+  color:#6a1b4d;
+  padding:20px;
+  border-radius:25px;
+  width:80%;
+  max-width:420px;
+  line-height:2;
+}
+
+button {
+  padding:14px 28px;
+  border-radius:30px;
+  border:none;
+  background:#ff6f91;
+  color:white;
+  cursor:pointer;
+}
+
+/* tap button */
+#tapBtn {
+  position:absolute;
+}
+
+/* image */
+img {
+  width:260px;
+  border-radius:25px;
+  margin:20px 0;
+}
+
+/* envelope */
+.envelope {
+  width:200px;
+  height:120px;
+  background:#ff8fab;
+  cursor:pointer;
+  position:relative;
+}
+
+.flap {
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff6f91;
+  clip-path: polygon(0 0,100% 0,50% 60%);
+  transition:.6s;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* letter */
+#letterBox {
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(255,192,203,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+#letterContent {
+  background:#fff0f5;
+  padding:25px;
+  border-radius:20px;
+  max-width:500px;
+  color:#6a1b4d;
+  line-height:2;
+}
+
+/* hearts */
+.heart {
+  position:absolute;
+  bottom:-50px;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  to { transform:translateY(-110vh); }
+}
+
+/* confetti */
+.confetti {
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div class="screen active" id="screen1">
+  <h1>For You 💖</h1>
+  <button id="tapBtn">Tap Me 😜</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+  <h1>🎂 Happy Birthday Yurie!! 💖</h1>
+  <img src="yurie.jpg">
+  <div class="box" id="msg2"></div>
+  <button onclick="next(3)">Next 💌</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+  <img src="yurie.jpg">
+  <div class="box" id="msg3"></div>
+  <button onclick="next(4)">Next ✉️</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="screen4">
+  <img src="yurie.jpg">
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+  </div>
+</div>
+
+<!-- LETTER -->
+<div id="letterBox">
+  <div id="letterContent"></div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6c1a9d2f5e.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* TAP BUTTON (FIXED) */
+let tapCount = 0;
+const btn = document.getElementById("tapBtn");
+
+/* center */
+btn.style.left = "50%";
+btn.style.top = "60%";
+btn.style.transform = "translate(-50%, -50%)";
+
+/* move slightly */
+function moveButton(){
+  const range = 120;
+  const x = (Math.random()*range)-(range/2);
+  const y = (Math.random()*range)-(range/2);
+  btn.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+}
+
+btn.addEventListener("click", ()=>{
+  if(tapCount < 3){
+    tapCount++;
+    const texts=["Catch me 😝","Almost 😏","Last one 😆"];
+    btn.innerText=texts[tapCount-1];
+    moveButton();
+  } else {
+    btn.innerText="Okay go 😳";
+
+    const music=document.getElementById("bgMusic");
+    music.currentTime=0;
+    music.play().catch(()=>{});
+
+    setTimeout(()=>next(2),500);
+  }
+});
+
+/* FLOW */
+function next(n){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("screen"+n).classList.add("active");
+
+  if(n===2) type(msg2,"msg2",120);
+  if(n===3) type(msg3,"msg3",120);
+}
+
+/* TEXTS */
+const msg2=`Happy 19th birthday Yurie 🎂💖
+
+I hope today feels really special for you.
+
+I hope you smile a lot, laugh freely, and enjoy every moment.
+
+You deserve a day full of happiness, calm, and beautiful memories ✨`;
+
+const msg3=`Hi Yurie...
+
+I also wanted to say I hope you're doing okay.
+
+I hope you're smiling even at the smallest things.
+
+You deserve to feel happy, appreciated, and at peace 💖`;
+
+const letter=`Hi Yurie...Randoms lang.
+
+I’ve been wanting to tell you this for a while.
+
+There’s something about your eyes that I can’t fully explain.
+They feel calm, warm, and comforting in a way that’s really rare.
+
+The way they look…
+it’s soft, but expressive,
+like they quietly say a lot without needing words.
+
+They’re the kind of eyes someone could look at
+and just feel at ease without even knowing why.
+
+Your hair just fits you so naturally.
+
+Your laugh makes everything feel lighter.
+
+Your voice is gentle and calming.
+
+And your smile…
+it stays in someone’s mind.
+
+But more than all of that—
+
+you’re genuinely kind.
+
+You’re effortlessly beautiful.
+
+And I’m really glad you exist 💖`;
+
+/* TYPE */
+function type(t,id,s,i=0){
+  if(i<t.length){
+    document.getElementById(id).innerHTML+=t[i];
+    setTimeout(()=>type(t,id,s,i+1),s);
+  }
+}
+
+/* CONFETTI */
+function confettiBurst(){
+  for(let i=0;i<100;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.background=["#ff6f91","#ffc0cb","#ffd700"][Math.floor(Math.random()*3)];
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+/* LETTER */
+function openEnvelope(){
+  document.querySelector(".envelope").classList.add("open");
+
+  setTimeout(()=>{
+    document.getElementById("letterBox").style.display="flex";
+    confettiBurst();
+    type(letter,"letterContent",90);
+  },600);
+}
+
+/* HEARTS */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="🩷";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration="8s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},800);
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💛";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration="8s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},800);
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💙";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration="8s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},800);
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="🩷";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration="8s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},800);
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💚";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration="8s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},800);
+
+
+
+</script>
+
+</body>
+  </html>
